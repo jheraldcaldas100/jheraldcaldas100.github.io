@@ -16,16 +16,16 @@
 <body>
   <canvas id="juego" tabindex="-1"></canvas>
   <div id="carga"><span id="texto">MYTH RIVALS</span><div id="barra"><div id="avance"></div></div></div>
-  <script src="p1/web.loader.js"></script>
+  <script src="p2/web.loader.js"></script>
   <script>
     // Los archivos grandes van en partes porque GitHub corta las subidas grandes; aquí se vuelven a unir.
     const avance = p => { document.getElementById("avance").style.width = 100 * p + "%"; };
     let listas = 0;
-    const parte = f => fetch("p1/" + f).then(r => { if (!r.ok) throw "falta " + f; return r.arrayBuffer(); }).then(b => { avance(++listas / 7 * .8); return b; });
+    const parte = f => fetch("p2/" + f).then(r => { if (!r.ok) throw "falta " + f; return r.arrayBuffer(); }).then(b => { avance(++listas / 8 * .8); return b; });
     const unir = (nombre, n) => Promise.all([...Array(n).keys()].map(i => parte(nombre + "." + i))).then(p => URL.createObjectURL(new Blob(p)));
-    Promise.all([unir("datos", 4), unir("codigo", 3)]).then(([datos, codigo]) => createUnityInstance(document.getElementById("juego"), {
+    Promise.all([unir("datos", 5), unir("codigo", 3)]).then(([datos, codigo]) => createUnityInstance(document.getElementById("juego"), {
       dataUrl: datos,
-      frameworkUrl: "p1/web.framework.js.unityweb",
+      frameworkUrl: "p2/web.framework.js.unityweb",
       codeUrl: codigo,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Myth Rivals",
